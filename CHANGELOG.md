@@ -12,6 +12,15 @@ L'historique git reste la source de vérité pour ce qui précède.
 
 ## [Unreleased]
 
+## [0.3.0] - 2026-12-24
+
+### Sécurité
+
+- **`apt-get upgrade` à chaque build de l'image** : les paquets restaient aux versions de l'image
+  de base (`linux-libc-dev` 5.15.0-208, 287 failles HIGH corrigeables relevées par Trivy). La
+  couche est invalidée par le numéro de run (`MISE_A_JOUR`), sinon le cache `type=gha` la
+  resservirait et le rebuild hebdomadaire ne corrigerait rien.
+
 ### Ajouté
 
 - **Analyse de securite** (`.github/workflows/securite.yml`, workflow partage `security-scan.yml`) : failles connues des dependances et des images, deux fois par semaine et a chaque push ; une faille nouvelle ou une panne part en notification ntfy.

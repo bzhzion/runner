@@ -37,6 +37,10 @@ jobs:
           context: .
           push: true
           platforms: linux/amd64,linux/arm64
+          # Invalide la seule couche `apt-get upgrade` du Dockerfile a chaque build, pour que le
+          # rebuild hebdomadaire applique vraiment les correctifs malgre le cache.
+          build-args: |
+            MISE_A_JOUR=${{ github.run_id }}
           tags: |
             ghcr.io/bzhzion/runner:latest
             ghcr.io/bzhzion/runner:${{ github.sha }}

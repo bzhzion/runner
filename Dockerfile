@@ -63,6 +63,18 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     xdg-utils \
     && rm -rf /var/lib/apt/lists/*
 
+# Correctifs de securite de TOUS les paquets installes (base comprise)
+#
+# Ajoute le 2026-12-24. Sans `upgrade`, les paquets restaient aux versions de l'image de base
+# `myoung34/github-runner` : le scan Trivy relevait 287 failles HIGH corrigeables, et le rebuild
+# hebdomadaire n'y changeait rien. Couche placee en dernier et invalidee par `MISE_A_JOUR`
+# (numero de run passe par build.yml) : sans lui, le cache `type=gha` resservirait la meme couche
+# indefiniment et l'upgrade ne serait joue qu'une fois.
+ARG MISE_A_JOUR=local
+RUN echo "mise a jour ${MISE_A_JOUR}" \
+    && apt-get update && DEBIAN_FRONTEND=noninteractive apt-get upgrade -y \
+    && rm -rf /var/lib/apt/lists/*
+
 # Répertoire de travail persistable
 RUN mkdir -p /home/runner/.cache \
     && chown -R runner:runner /home/runner/.cache
